@@ -1,0 +1,62 @@
+============================================================
+ XƏRCLƏRİN İDARƏSİ - CodeIgniter 3 layihəsi
+ Quraşdırma təlimatı
+============================================================
+
+1) BAZA
+   - phpMyAdmin və ya MySQL-də "database.sql" faylını işə salın.
+   - "xercler" adlı baza və 4 cədvəl yaranacaq.
+
+2) FAYLLARI YERLƏŞDİRİN
+   Bu paketdəki "application/" qovluğunun içindəki faylları
+   öz CodeIgniter 3 layihənizdəki "application/" qovluğuna kopyalayın:
+
+   application/controllers/  -> Categories.php, Currencies.php,
+                                 Customers.php, Payments.php, Reports.php
+   application/models/       -> Category_model.php, Currency_model.php,
+                                 Customer_model.php, Payment_model.php
+   application/views/        -> templates/, categories/, currencies/,
+                                 customers/, payments/, reports/
+
+3) CONFIG - application/config/database.php
+   $db['default'] içində:
+       'hostname' => 'localhost',
+       'username' => 'root',
+       'password' => '',          // öz şifrəniz
+       'database' => 'xercler',
+       'dbdriver' => 'mysqli',
+
+4) CONFIG - application/config/config.php
+       $config['base_url'] = 'http://localhost/SIZIN_LAYIHE/';
+   (URL-də index.php görünməsin istəyirsinizsə .htaccess əlavə edin,
+    və ya site_url() onsuz da işləyəcək.)
+
+5) CONFIG - application/config/autoload.php
+   Aşağıdakı 2 sətri belə dəyişin:
+       $autoload['libraries'] = array('database');
+       $autoload['helper']    = array('url');
+
+6) CONFIG - application/config/routes.php
+       $route['default_controller'] = 'categories';
+
+7) DİQQƏT - CSRF
+   application/config/config.php içində CSRF söndürülü olsun ki,
+   AJAX POST-lar problemsiz işləsin:
+       $config['csrf_protection'] = FALSE;
+   (Əgər TRUE etmək istəyirsinizsə, hər AJAX POST-a csrf token əlavə
+    etmək lazımdır.)
+
+------------------------------------------------------------
+ SƏHIFƏLƏR (navbar-dan keçid var):
+   /categories  -> kateqoriya əlavə (1)
+   /currencies  -> valyuta əlavə (2)
+   /customers   -> müştəri əlavə (3)
+   /payments    -> ödəniş əlavə + filter + cədvəl (4 və 5)
+   /reports     -> müştərilər üzrə hesabat (6)
+
+ QEYD - QALIQ hesablanması:
+   qalıq = (cəmi məxaric) - (cəmi mədaxil)
+   Cədvəldə qalıq sütunu hər valyuta üzrə ayrıca yığılır.
+   Əgər əksini istəsəniz (mədaxil - məxaric), payments/index.php
+   içində "mexaric - medaxil" hissələrinin yerini dəyişin.
+============================================================
